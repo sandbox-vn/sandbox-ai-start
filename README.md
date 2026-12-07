@@ -97,4 +97,4 @@ Mở https://github.com/sandbox-vn/sandbox-ai-assistants trong trình duyệt c�
 
 ### 7. Làm tiếp theo kho riêng tư
 
-Đọc `README.md` của kho (hiện ngay trên trang kho vừa mở) và làm tiếp theo mục **"Cài đặt cho nhân viên"** trong đó.
+Đọc `README.md` của kho (hiện ngay trên trang kho vừa mở) và làm tiếp theo hướng dẫn trong đó.

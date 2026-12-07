@@ -20,7 +20,7 @@ Mở Claude Desktop, vào tab **Code**, chọn một thư mục bất kỳ (Clau
 
 ```
 Đọc https://github.com/sandbox-vn/sandbox-ai-start và làm theo mục "Dành cho Claude" để thiết lập máy cho tôi.
-Tôi đồng ý để bạn dùng trình duyệt của Claude mở thư mời GitHub trong Gmail của tôi, bấm chấp nhận lời mời vào tổ chức sandbox-vn, đăng nhập hoặc tạo tài khoản GitHub bằng tài khoản Google của tôi, và chỉnh cấu hình Claude (model, effort, auto-compact) trên máy này. Mật khẩu và mã xác minh tôi sẽ tự nhập trong trình duyệt.
+Tôi đồng ý để bạn dùng trình duyệt của Claude mở thư mời GitHub trong Gmail của tôi, bấm chấp nhận lời mời vào tổ chức sandbox-vn, đăng nhập hoặc tạo tài khoản GitHub bằng tài khoản Google của tôi, chỉnh cấu hình Claude (model, effort, auto-compact), cài git và GitHub CLI, và tải kho nội bộ về thư mục làm việc trên máy này. Mật khẩu và mã xác minh tôi sẽ tự nhập trong trình duyệt.
 ```
 
 Từ đây Claude dẫn bạn đi tiếp từng bước.
@@ -29,7 +29,7 @@ Từ đây Claude dẫn bạn đi tiếp từng bước.
 
 ## Dành cho Claude
 
-Người dùng là nhân viên sandbox-vn, thường không rành kỹ thuật. Mục tiêu: tài khoản GitHub của họ vào được kho riêng tư `sandbox-vn/sandbox-ai-assistants`, sau đó đọc README của kho đó để làm tiếp.
+Người dùng là nhân viên sandbox-vn, thường không rành kỹ thuật. Mục tiêu: tài khoản GitHub của họ vào được kho riêng tư `sandbox-vn/sandbox-ai-assistants`, kho được tải về thư mục làm việc của họ, rồi mở phiên mới trong thư mục đó để Claude dùng kiến thức trong kho. Claude làm thay người dùng tối đa; chỉ nhờ người dùng ở những chỗ ghi rõ.
 
 Cách làm: tiếng Việt, ngắn gọn, mỗi lần một bước. Bước nào ghi **chờ xác nhận** thì dừng lại, chờ người dùng trả lời rồi mới làm tiếp.
 
@@ -63,7 +63,9 @@ Thư mục làm việc phải **không nằm trên ổ cài hệ điều hành**
 
 **macOS:** thường chỉ có một ổ, và cài lại macOS thông thường không xoá dữ liệu người dùng → dùng `~/sandbox-ai`. Nhắc người dùng thư mục này nên nằm trong bản sao lưu Time Machine.
 
-Thư mục hiện tại của phiên đã đúng như trên → giữ nguyên. Chưa đúng → tạo thư mục (hỏi người dùng trước), rồi chọn thư mục đó cho Claude: dùng công cụ đổi thư mục của Claude Desktop nếu có; nếu không, **làm bước 4.1 trước**, rồi mới nhờ người dùng mở phiên mới trong tab Code với thư mục đó và dán lại đoạn ở Bước 2 (xem 4.2) — ở phiên mới bỏ qua các bước người dùng nói đã xong.
+Thư mục hiện tại của phiên đã đúng như trên → giữ nguyên. Chưa đúng → tạo thư mục (hỏi người dùng trước), rồi chọn thư mục đó cho Claude: dùng công cụ đổi thư mục của Claude Desktop nếu có; nếu không, **làm bước 4.1 trước**, rồi mới nhờ người dùng mở phiên mới trong tab Code với thư mục đó và dán lại đoạn ở Bước 2 — ở phiên mới bỏ qua các bước người dùng nói đã xong.
+
+Thư mục làm việc phải **rỗng** (bước 8 sẽ tải kho vào đây). Thư mục đã có file → hỏi người dùng, đề xuất tạo thư mục rỗng khác.
 
 ### 4. Thiết lập Claude: Opus 5.5, effort high, auto-compact 500K
 
@@ -91,10 +93,9 @@ Ghi vào file cấu hình người dùng `~/.claude/settings.json` (Windows: `%U
 3. Tự kiểm tra: đọc lại file, JSON hợp lệ, đủ 3 giá trị `claude-opus-5-5` / `high` / `500000`. Sai → tự sửa.
 4. Báo người dùng một câu: đã thiết lập Opus 5.5, effort High, auto-compact 500K.
 
-#### 4.2. Áp dụng — chỉ phần này nhờ người dùng
+#### 4.2. Áp dụng
 
-- Thiết lập có hiệu lực từ phiên mới. Nếu ở bước 3 người dùng đã phải mở phiên mới thì gộp luôn: làm 4.1 trước khi nhờ họ mở phiên mới, để chỉ mở phiên mới **một lần**. Nếu không, nhờ người dùng mở phiên mới trong tab Code với cùng thư mục, dán lại đoạn ở Bước 2 và nói đã làm xong bước 1–4.
-- Ở phiên mới, Claude tự kiểm tra model đang chạy. Chưa phải Opus 5.5 (Claude Desktop bản cũ chưa có model này) → nhờ người dùng cập nhật Claude Desktop rồi mở lại.
+Thiết lập có hiệu lực từ phiên mới. **Chưa nhờ mở phiên mới ở đây** — làm tiếp bước 5–8, đến bước 9 mới nhờ người dùng mở phiên mới **một lần** cho cả cấu hình lẫn kiến thức trong kho.
 
 #### 4.3. Dự phòng — chỉ khi Claude không ghi được file
 
@@ -130,6 +131,30 @@ Mở https://github.com/sandbox-vn/sandbox-ai-assistants trong trình duyệt c�
 - Báo **404 / không tìm thấy** → dừng, báo người dùng: *"Tài khoản GitHub của bạn chưa được cấp quyền vào kho nội bộ. Hãy nhắn anh Luân, gửi kèm Gmail của bạn, để được mời."*
 - Xem được nội dung kho → sang mục 8.
 
-### 8. Làm tiếp theo kho riêng tư
+### 8. Tải kho nội bộ về thư mục làm việc
 
-Đọc `README.md` của kho (hiện ngay trên trang kho vừa mở) và làm tiếp theo hướng dẫn trong đó.
+Claude tự làm, chỉ nhờ người dùng ở chỗ ghi rõ.
+
+1. Kiểm tra `git --version`. Chưa có → tự cài (Windows: `winget install --id Git.Git -e`; macOS: `xcode-select --install` — hộp thoại cài hiện lên thì nhờ người dùng bấm Install).
+2. Kiểm tra `gh --version`. Chưa có → tự cài GitHub CLI (Windows: `winget install --id GitHub.cli -e`; macOS: `brew install gh`). Cài xong lệnh chưa nhận → dùng đường dẫn đầy đủ (Windows: `"C:\Program Files\GitHub CLI\gh.exe"`).
+3. Chạy `gh auth login --hostname github.com --git-protocol https --web`. Đưa mã một lần cho người dùng, mở https://github.com/login/device trong trình duyệt của Claude (đã đăng nhập GitHub), **nhờ người dùng nhập mã và bấm cấp quyền**.
+4. Chạy `gh auth setup-git`.
+5. Tải kho vào thư mục làm việc (thư mục hiện tại, rỗng):
+
+   ```
+   git clone https://github.com/sandbox-vn/sandbox-ai-assistants.git .
+   ```
+
+   Báo `Repository not found` → `gh auth status` xem có đúng tài khoản GitHub vừa chấp nhận lời mời không; vẫn lỗi → quay lại bước 7.
+6. Kiểm tra: thư mục có `.claude/skills/`. Báo người dùng: đã tải kho nội bộ về.
+
+### 9. Mở phiên mới — nhờ người dùng
+
+1. Nhờ người dùng mở phiên mới trong tab Code **với cùng thư mục làm việc**, rồi gửi câu:
+
+   ```
+   Tôi đã thiết lập xong theo sandbox-ai-start. Kiểm tra lại và hướng dẫn tôi bắt đầu dùng.
+   ```
+
+2. Giải thích ngắn: phiên mới mới nạp được cấu hình Opus 5.5 và kiến thức trong kho vừa tải.
+3. Từ đây Claude của phiên mới làm theo hướng dẫn có sẵn trong kho (`CLAUDE.md`, `README.md` nếu có). Phiên mới chưa chạy Opus 5.5 (Claude Desktop bản cũ) → nhờ người dùng cập nhật Claude Desktop rồi mở lại.

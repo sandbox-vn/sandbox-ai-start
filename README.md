@@ -20,7 +20,7 @@ Mở Claude Desktop, vào tab **Code**, chọn một thư mục bất kỳ (Clau
 
 ```
 Đọc https://github.com/sandbox-vn/sandbox-ai-start và làm theo mục "Dành cho Claude" để thiết lập máy cho tôi.
-Tôi đồng ý để bạn dùng trình duyệt của Claude mở thư mời GitHub trong Gmail của tôi, bấm chấp nhận lời mời vào tổ chức sandbox-vn, đăng nhập hoặc tạo tài khoản GitHub bằng tài khoản Google của tôi. Mật khẩu và mã xác minh tôi sẽ tự nhập trong trình duyệt.
+Tôi đồng ý để bạn dùng trình duyệt của Claude mở thư mời GitHub trong Gmail của tôi, bấm chấp nhận lời mời vào tổ chức sandbox-vn, đăng nhập hoặc tạo tài khoản GitHub bằng tài khoản Google của tôi, và chỉnh cấu hình Claude (model, effort, auto-compact) trên máy này. Mật khẩu và mã xác minh tôi sẽ tự nhập trong trình duyệt.
 ```
 
 Từ đây Claude dẫn bạn đi tiếp từng bước.
@@ -65,13 +65,36 @@ Thư mục làm việc phải **không nằm trên ổ cài hệ điều hành**
 
 Thư mục hiện tại của phiên đã đúng như trên → giữ nguyên. Chưa đúng → tạo thư mục (hỏi người dùng trước), rồi chọn thư mục đó cho Claude: dùng công cụ đổi thư mục của Claude Desktop nếu có; nếu không, hướng dẫn người dùng mở phiên mới trong tab Code với thư mục đó và dán lại đoạn ở Bước 2 — ở phiên mới bỏ qua bước 1–2 nếu người dùng nói đã xác nhận.
 
-### 4. Đăng nhập Gmail trong trình duyệt của Claude — chờ người dùng đăng nhập xong
+### 4. Thiết lập Claude: Opus 5.5, effort high, auto-compact 500K
+
+Ghi vào file cấu hình người dùng `~/.claude/settings.json` (Windows: `%USERPROFILE%\.claude\settings.json`):
+
+```json
+{
+  "model": "claude-opus-5-5",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": 500000
+    }
+  }
+}
+```
+
+1. File đã có → đọc trước, **gộp** các key trên vào, giữ nguyên các key khác; sao lưu file cũ thành `settings.json.bak` trước khi ghi. Chưa có → tạo mới.
+2. Kiểm tra JSON hợp lệ sau khi ghi.
+3. Báo người dùng thiết lập áp dụng từ phiên mới. Nếu bước 3 đã phải mở phiên mới thì làm bước này ngay trong phiên đó.
+4. Phiên bản Claude cũ không có Opus 5.5 → nhờ người dùng cập nhật Claude Desktop (menu cập nhật của ứng dụng) rồi mở lại.
+
+Không ghi được file → hướng dẫn người dùng tự làm trong ô chat tab Code: chọn model **Opus 5.5** và **Effort: High** ở bộ chọn model dưới ô nhập (Ctrl+Shift+I trên Windows, Cmd+Shift+I trên macOS), rồi gõ `/autocompact 500k`.
+
+### 5. Đăng nhập Gmail trong trình duyệt của Claude — chờ người dùng đăng nhập xong
 
 1. Mở https://mail.google.com trong trình duyệt của Claude (khung trình duyệt bên trong Claude Desktop).
 2. Hướng dẫn người dùng **hiện khung trình duyệt** để họ nhìn thấy Claude đang làm gì.
 3. Nhờ họ tự đăng nhập Gmail **đúng Gmail đã được anh Luân mời** ngay trong khung đó. Chờ họ báo xong.
 
-### 5. Mở thư mời và chấp nhận lời mời
+### 6. Mở thư mời và chấp nhận lời mời
 
 1. Trong Gmail, tìm thư mời bằng ô tìm kiếm:
 
@@ -82,19 +105,19 @@ Thư mục hiện tại của phiên đã đúng như trên → giữ nguyên. C
    Không thấy → thử `invited you to join sandbox-vn`, rồi kiểm tra thư mục Spam / Quảng cáo. Vẫn không thấy → dừng, báo người dùng nhắn anh Luân mời (hoặc mời lại) Gmail này.
 2. Mở thư, bấm nút **Join @sandbox-vn** / **View invitation** trong thư.
 3. GitHub yêu cầu đăng nhập → bấm **Continue with Google**, chọn đúng Gmail đang đăng nhập.
-   - Vào được luôn → sang mục 4.
+   - Vào được luôn → sang ý 4 bên dưới (bấm Join).
    - GitHub chuyển sang trang hoàn tất đăng ký (Gmail chưa có tài khoản GitHub) → nếu hỏi username: đề xuất username theo tên người dùng, không dấu, hỏi họ đồng ý rồi điền. Câu đố / mã xác minh → nhờ người dùng tự làm.
    - GitHub hỏi **mật khẩu GitHub** (Gmail này đã có tài khoản GitHub đặt mật khẩu riêng) → nhờ người dùng tự gõ vào trang, nhắc rõ: **đây là mật khẩu GitHub, không phải mật khẩu Gmail**. Họ quên → hướng dẫn bấm "Forgot password?" và nhận link đặt lại trong Gmail.
 4. Ở trang lời mời, bấm **Join sandbox-vn** (người dùng đã đồng ý ở đoạn họ dán vào). Lời mời báo hết hạn / không hợp lệ → dừng, báo người dùng nhắn anh Luân mời lại.
 5. GitHub yêu cầu bật xác thực 2 lớp → hướng dẫn người dùng tự làm.
 
-### 6. Kiểm tra quyền vào kho riêng tư
+### 7. Kiểm tra quyền vào kho riêng tư
 
 Mở https://github.com/sandbox-vn/sandbox-ai-assistants trong trình duyệt của Claude.
 
 - Báo **404 / không tìm thấy** → dừng, báo người dùng: *"Tài khoản GitHub của bạn chưa được cấp quyền vào kho nội bộ. Hãy nhắn anh Luân, gửi kèm Gmail của bạn, để được mời."*
-- Xem được nội dung kho → sang mục 7.
+- Xem được nội dung kho → sang mục 8.
 
-### 7. Làm tiếp theo kho riêng tư
+### 8. Làm tiếp theo kho riêng tư
 
 Đọc `README.md` của kho (hiện ngay trên trang kho vừa mở) và làm tiếp theo hướng dẫn trong đó.

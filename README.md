@@ -1,65 +1,29 @@
 # sandbox-ai-start
 
-Điểm bắt đầu để dùng các skill / plugin Claude nội bộ của **sandbox-vn**.
+Hướng dẫn bắt đầu dùng trợ lý AI nội bộ của **sandbox-vn**. Làm lần lượt 4 bước dưới đây.
 
-Repo này chỉ chứa hướng dẫn cài đặt. Nội dung thật (các plugin, skill, danh mục) nằm trong repo private `sandbox-vn/sandbox-ai-assistants` — chỉ thành viên của organization `sandbox-vn` trên GitHub mới truy cập được.
+## Bước 1. Cài Claude Desktop
 
-## Cách dùng nhanh
+1. Tải Claude Desktop tại https://claude.ai/download (chọn bản Windows hoặc macOS theo máy của bạn).
+2. Cài đặt và đăng nhập tài khoản Claude.
 
-Mở Claude Code và gõ:
+## Bước 2. Gặp khó khăn khi cài — hỏi ChatGPT
 
-```
-Đọc https://github.com/sandbox-vn/sandbox-ai-start và cài đặt theo hướng dẫn trong đó.
-```
+Trong lúc cài, nếu gặp lỗi hoặc không biết làm tiếp thế nào, mở https://chatgpt.com, dán thông báo lỗi hoặc chụp màn hình gửi vào và hỏi cách xử lý.
 
-Claude sẽ kiểm tra điều kiện, cài marketplace và plugin `start-here`. Sau khi cài, hỏi Claude *"Có những skill nội bộ nào?"* để xem danh mục.
+## Bước 3. Báo anh Luân để được cấp quyền truy cập
 
-## Điều kiện cần có
+Sau khi cài xong Claude Desktop, nhắn cho **anh Luân** để được cấp quyền vào kho nội bộ. Nội dung tin nhắn gửi kèm **tên tài khoản GitHub** của bạn (chưa có thì tạo tại https://github.com/signup).
 
-1. Đã cài **Claude Code** và đăng nhập.
-2. Tài khoản GitHub của bạn đã được **thêm vào organization `sandbox-vn`**. Nếu chưa, liên hệ admin của organization.
-3. Máy có `git` và đăng nhập GitHub **không cần gõ mật khẩu** (Claude Code tải repo bằng `git` của máy) — một trong hai cách:
-   - **HTTPS (dễ nhất):** cài GitHub CLI, chạy `gh auth login` rồi `gh auth setup-git`. Nếu máy không có SSH key GitHub, đặt thêm biến môi trường `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
-   - **SSH:** SSH key đã thêm vào GitHub và nạp vào `ssh-agent` (không hỏi passphrase).
-4. Kiểm tra: lệnh sau in ra danh sách nhánh, không hỏi gì là được.
+Chờ anh Luân xác nhận đã cấp quyền rồi mới làm bước 4.
 
-   ```
-   GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/sandbox-vn/sandbox-ai-assistants.git
-   ```
+## Bước 4. Đưa link kho nội bộ vào Claude Desktop
 
-   Dùng SSH thì kiểm tra bằng `ssh -T git@github.com`.
-
-## Cài đặt thủ công
-
-Trong Claude Code:
+Mở Claude Desktop, vào tab **Code**, dán câu sau và gửi:
 
 ```
-/plugin marketplace add sandbox-vn/sandbox-ai-assistants
-/plugin install start-here@sandbox-ai-assistants
+Đọc hướng dẫn trong https://github.com/sandbox-vn/sandbox-ai-assistants và cài đặt giúp tôi.
+Đây là kho riêng tư: nếu chưa đọc được, hãy hướng dẫn tôi đăng nhập GitHub trên máy này (GitHub CLI: gh auth login, gh auth setup-git) rồi thử lại.
 ```
 
-Plugin `start-here` chứa danh mục: có những plugin nào, dành cho phòng ban nào, cài thêm bằng lệnh gì.
-
-## Lỗi thường gặp
-
-| Lỗi | Nguyên nhân | Cách xử lý |
-|---|---|---|
-| `Repository not found` | Tài khoản chưa thuộc org `sandbox-vn`, hoặc máy đăng nhập GitHub bằng tài khoản khác | Nhờ admin thêm vào org; kiểm tra `ssh -T git@github.com` hiện đúng tên tài khoản |
-| `Permission denied (publickey)` | Máy chưa có SSH key trên GitHub | Dùng cách HTTPS ở mục Điều kiện (`gh auth login` + `gh auth setup-git` + `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`) |
-| Lệnh `/plugin` không tồn tại | Đang dùng Claude trên web / app chat, không phải Claude Code | Xem mục dưới |
-
-## Người dùng Claude trên web / app (không dùng Claude Code)
-
-Lệnh `/plugin` chỉ có trong Claude Code. Nếu bạn dùng Claude trên claude.ai hoặc app desktop dạng chat, skill nội bộ sẽ do admin cài cho cả tổ chức — liên hệ admin để được bật.
-
----
-
-## Dành cho Claude
-
-Khi người dùng yêu cầu cài đặt theo hướng dẫn này:
-
-1. Kiểm tra quyền truy cập: `GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/sandbox-vn/sandbox-ai-assistants.git` (máy dùng SSH: `git ls-remote git@github.com:sandbox-vn/sandbox-ai-assistants.git`). Nếu báo `Repository not found` → dừng, báo người dùng cần được thêm vào org `sandbox-vn`.
-2. Hướng dẫn người dùng chạy hai lệnh ở mục "Cài đặt thủ công" (lệnh `/plugin` do người dùng gõ).
-3. Sau khi cài xong, dùng skill `start-here` để giới thiệu danh mục và gợi ý plugin phù hợp với công việc của người dùng.
-
-Không làm gì ngoài các bước trên.
+Claude sẽ hướng dẫn và xử lý các bước còn lại.

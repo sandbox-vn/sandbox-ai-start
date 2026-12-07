@@ -18,9 +18,16 @@ Claude sẽ kiểm tra điều kiện, cài marketplace và plugin `start-here`.
 
 1. Đã cài **Claude Code** và đăng nhập.
 2. Tài khoản GitHub của bạn đã được **thêm vào organization `sandbox-vn`**. Nếu chưa, liên hệ admin của organization.
-3. Máy đã đăng nhập GitHub — một trong hai cách:
-   - SSH key đã thêm vào GitHub (kiểm tra: `ssh -T git@github.com`), hoặc
-   - GitHub CLI: `gh auth login`.
+3. Máy có `git` và đăng nhập GitHub **không cần gõ mật khẩu** (Claude Code tải repo bằng `git` của máy) — một trong hai cách:
+   - **HTTPS (dễ nhất):** cài GitHub CLI, chạy `gh auth login` rồi `gh auth setup-git`. Nếu máy không có SSH key GitHub, đặt thêm biến môi trường `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
+   - **SSH:** SSH key đã thêm vào GitHub và nạp vào `ssh-agent` (không hỏi passphrase).
+4. Kiểm tra: lệnh sau in ra danh sách nhánh, không hỏi gì là được.
+
+   ```
+   GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/sandbox-vn/sandbox-ai-assistants.git
+   ```
+
+   Dùng SSH thì kiểm tra bằng `ssh -T git@github.com`.
 
 ## Cài đặt thủ công
 
@@ -31,12 +38,6 @@ Trong Claude Code:
 /plugin install start-here@sandbox-ai-assistants
 ```
 
-Nếu lệnh đầu báo lỗi xác thực khi máy chỉ dùng SSH, thử dạng URL đầy đủ:
-
-```
-/plugin marketplace add git@github.com:sandbox-vn/sandbox-ai-assistants.git
-```
-
 Plugin `start-here` chứa danh mục: có những plugin nào, dành cho phòng ban nào, cài thêm bằng lệnh gì.
 
 ## Lỗi thường gặp
@@ -44,7 +45,7 @@ Plugin `start-here` chứa danh mục: có những plugin nào, dành cho phòng
 | Lỗi | Nguyên nhân | Cách xử lý |
 |---|---|---|
 | `Repository not found` | Tài khoản chưa thuộc org `sandbox-vn`, hoặc máy đăng nhập GitHub bằng tài khoản khác | Nhờ admin thêm vào org; kiểm tra `ssh -T git@github.com` hiện đúng tên tài khoản |
-| `Permission denied (publickey)` | Máy chưa có SSH key trên GitHub | Thêm SSH key hoặc dùng `gh auth login` |
+| `Permission denied (publickey)` | Máy chưa có SSH key trên GitHub | Dùng cách HTTPS ở mục Điều kiện (`gh auth login` + `gh auth setup-git` + `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`) |
 | Lệnh `/plugin` không tồn tại | Đang dùng Claude trên web / app chat, không phải Claude Code | Xem mục dưới |
 
 ## Người dùng Claude trên web / app (không dùng Claude Code)
@@ -57,7 +58,7 @@ Lệnh `/plugin` chỉ có trong Claude Code. Nếu bạn dùng Claude trên cla
 
 Khi người dùng yêu cầu cài đặt theo hướng dẫn này:
 
-1. Kiểm tra quyền truy cập: `git ls-remote git@github.com:sandbox-vn/sandbox-ai-assistants.git` (hoặc `gh repo view sandbox-vn/sandbox-ai-assistants`). Nếu báo `Repository not found` → dừng, báo người dùng cần được thêm vào org `sandbox-vn`.
+1. Kiểm tra quyền truy cập: `GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/sandbox-vn/sandbox-ai-assistants.git` (máy dùng SSH: `git ls-remote git@github.com:sandbox-vn/sandbox-ai-assistants.git`). Nếu báo `Repository not found` → dừng, báo người dùng cần được thêm vào org `sandbox-vn`.
 2. Hướng dẫn người dùng chạy hai lệnh ở mục "Cài đặt thủ công" (lệnh `/plugin` do người dùng gõ).
 3. Sau khi cài xong, dùng skill `start-here` để giới thiệu danh mục và gợi ý plugin phù hợp với công việc của người dùng.
 

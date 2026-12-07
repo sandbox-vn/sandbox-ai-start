@@ -22,13 +22,13 @@ Gặp lỗi trong lúc cài thì dán thông báo lỗi hoặc ảnh chụp màn
 
 ```
 Đọc https://github.com/sandbox-vn/sandbox-ai-start và làm theo mục "Dành cho Claude" để thiết lập máy cho tôi.
-Tôi đồng ý để bạn dùng trình duyệt của Claude tạo tài khoản GitHub bằng Gmail của tôi, chấp nhận lời mời vào tổ chức sandbox-vn và cài các công cụ cần thiết. Mật khẩu, mã xác minh và câu đố xác minh tôi sẽ tự nhập.
+Tôi đồng ý để bạn dùng trình duyệt của Claude đăng nhập hoặc tạo tài khoản GitHub bằng tài khoản Google (Gmail) của tôi, chấp nhận lời mời vào tổ chức sandbox-vn và cài các công cụ cần thiết. Mật khẩu, mã xác minh và câu đố xác minh tôi sẽ tự nhập.
 ```
 
 Từ đây Claude dẫn bạn đi tiếp. Những việc **bạn tự làm** khi Claude nhờ:
 
 - Đăng nhập Gmail trong trình duyệt của Claude.
-- Gõ mật khẩu GitHub, giải câu đố xác minh, nhập mã GitHub gửi về Gmail.
+- Giải câu đố xác minh hoặc nhập mã (nếu GitHub / Google hỏi).
 - Bấm xác nhận những bước Claude hỏi.
 
 Mở khung trình duyệt của Claude để theo dõi Claude làm gì trong suốt quá trình.
@@ -53,17 +53,20 @@ Kiểm tra thư mục hiện tại là một thư mục riêng (không phải th
 
 Mở https://mail.google.com trong trình duyệt của Claude (khung trình duyệt trong Claude Desktop), nhắc người dùng hiện khung trình duyệt để quan sát, rồi nhờ họ tự đăng nhập Gmail. Hỏi người dùng địa chỉ Gmail đã được anh Luân mời.
 
-### 3. Tạo tài khoản GitHub bằng Gmail
+### 3. Đăng nhập / tạo tài khoản GitHub bằng Google
 
-1. Mở https://github.com/signup trong trình duyệt của Claude.
-2. Điền email = Gmail ở trên (phải đúng email đã được mời, nếu không sẽ không nhận được lời mời).
-3. Nhờ người dùng tự gõ mật khẩu.
-4. Đề xuất username (ví dụ theo tên người dùng, không dấu), hỏi người dùng đồng ý rồi điền.
-5. Hỏi xác nhận rồi gửi form. Nhờ người dùng giải câu đố xác minh và nhập mã GitHub gửi về Gmail.
+Không dùng form đăng ký bằng email + mật khẩu. Luôn đi qua nút **Continue with Google**.
 
-Người dùng đã có tài khoản GitHub dùng đúng Gmail đó → bỏ qua bước này, nhờ họ đăng nhập GitHub.
+1. Mở https://github.com trong trình duyệt của Claude. Nếu đã đăng nhập sẵn → kiểm tra tài khoản đó có đúng Gmail đã được mời (https://github.com/settings/emails). Đúng → **bỏ qua**, sang bước 4. Sai tài khoản → hỏi người dùng rồi đăng xuất, làm tiếp mục 2.
+2. Mở https://github.com/login, chọn **Continue with Google**, chọn đúng Gmail đã đăng nhập ở bước 2 (hỏi xác nhận trước khi cấp quyền cho GitHub).
+3. Rẽ nhánh theo kết quả:
+   - Vào thẳng trang chủ GitHub → Gmail này **đã có tài khoản GitHub**, bỏ qua phần tạo mới, sang bước 4.
+   - GitHub chuyển sang trang hoàn tất đăng ký → tài khoản mới. Nếu GitHub hỏi username: đề xuất một username (theo tên người dùng, không dấu), hỏi người dùng đồng ý rồi điền. Câu đố xác minh / mã nếu có → nhờ người dùng tự làm.
+4. Không thấy nút Continue with Google → báo người dùng, dùng https://github.com/signup với đúng Gmail đó (người dùng tự gõ mật khẩu).
 
 ### 4. Chấp nhận lời mời vào tổ chức sandbox-vn
+
+Đã là thành viên (mở https://github.com/sandbox-vn/sandbox-ai-assistants xem được) → bỏ qua bước này.
 
 Mở https://github.com/orgs/sandbox-vn/invitation (hoặc link trong thư mời ở Gmail), hỏi xác nhận rồi bấm chấp nhận. Không thấy lời mời / lời mời hết hạn → dừng, nhờ người dùng nhắn anh Luân mời lại Gmail đó.
 

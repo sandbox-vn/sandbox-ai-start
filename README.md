@@ -2,7 +2,7 @@
 
 Hướng dẫn bắt đầu dùng trợ lý AI nội bộ của **sandbox-vn**.
 
-**Trước khi bắt đầu:** anh Luân đã thêm Gmail của bạn vào tổ chức `sandbox-vn` trên GitHub. Lời mời có hạn **7 ngày** — quá hạn thì nhắn anh Luân mời lại.
+**Trước khi bắt đầu:** anh Luân đã mời Gmail của bạn vào tổ chức `sandbox-vn` trên GitHub. Lời mời có hạn **7 ngày** — quá hạn thì nhắn anh Luân mời lại.
 
 ## Bước 1. Cài Claude Desktop (nhờ ChatGPT hướng dẫn)
 
@@ -16,70 +16,77 @@ Gặp lỗi trong lúc cài thì dán thông báo lỗi hoặc ảnh chụp màn
 
 ## Bước 2. Gửi link này cho Claude Desktop
 
-1. Tạo một thư mục làm việc riêng, ví dụ `Documents/sandbox-ai`.
-2. Mở Claude Desktop, vào tab **Code**, chọn thư mục vừa tạo.
-3. Dán đoạn sau và gửi:
+Mở Claude Desktop, vào tab **Code**, chọn một thư mục bất kỳ (Claude sẽ hướng dẫn chọn lại cho đúng), dán đoạn sau và gửi:
 
 ```
 Đọc https://github.com/sandbox-vn/sandbox-ai-start và làm theo mục "Dành cho Claude" để thiết lập máy cho tôi.
-Tôi đồng ý để bạn dùng trình duyệt của Claude đăng nhập hoặc tạo tài khoản GitHub bằng tài khoản Google (Gmail) của tôi, chấp nhận lời mời vào tổ chức sandbox-vn và cài các công cụ cần thiết. Mật khẩu, mã xác minh và câu đố xác minh tôi sẽ tự nhập.
+Tôi đồng ý để bạn dùng trình duyệt của Claude mở thư mời GitHub trong Gmail của tôi, bấm chấp nhận lời mời vào tổ chức sandbox-vn, đăng nhập hoặc tạo tài khoản GitHub bằng tài khoản Google của tôi. Mật khẩu và mã xác minh tôi sẽ tự nhập trong trình duyệt.
 ```
 
-Từ đây Claude dẫn bạn đi tiếp. Những việc **bạn tự làm** khi Claude nhờ:
-
-- Đăng nhập Gmail trong trình duyệt của Claude.
-- Giải câu đố xác minh hoặc nhập mã (nếu GitHub / Google hỏi).
-- Bấm xác nhận những bước Claude hỏi.
-
-Mở khung trình duyệt của Claude để theo dõi Claude làm gì trong suốt quá trình.
+Từ đây Claude dẫn bạn đi tiếp từng bước.
 
 ---
 
 ## Dành cho Claude
 
-Người dùng là nhân viên sandbox-vn, thường không rành kỹ thuật. Mục tiêu: máy của họ tải được kho riêng tư `sandbox-vn/sandbox-ai-assistants` và cài plugin nội bộ. Giải thích từng bước ngắn gọn bằng tiếng Việt, làm từng bước, báo trước khi chuyển bước.
+Người dùng là nhân viên sandbox-vn, thường không rành kỹ thuật. Mục tiêu: tài khoản GitHub của họ vào được kho riêng tư `sandbox-vn/sandbox-ai-assistants`, sau đó đọc README của kho đó để làm tiếp.
+
+Cách làm: tiếng Việt, ngắn gọn, mỗi lần một bước. Bước nào ghi **chờ xác nhận** thì dừng lại, chờ người dùng trả lời rồi mới làm tiếp.
 
 Nguyên tắc:
 
-- Không tự gõ mật khẩu, mã xác minh, không giải CAPTCHA / câu đố — nhờ người dùng làm trong khung trình duyệt.
-- Hỏi người dùng xác nhận trước khi: gửi form đăng ký GitHub, chấp nhận lời mời vào tổ chức, cấp quyền OAuth, cài phần mềm.
+- Không tự gõ mật khẩu, mã xác minh, không giải CAPTCHA / câu đố — nhờ người dùng tự làm trong khung trình duyệt.
 - Chỉ làm các bước dưới đây.
 
-### 1. Thư mục làm việc
+### 1. Giới thiệu — chờ xác nhận
 
-Kiểm tra thư mục hiện tại là một thư mục riêng (không phải thư mục home, Desktop hay ổ gốc). Nếu không phải → hướng dẫn người dùng tạo thư mục riêng (ví dụ `Documents/sandbox-ai`), mở phiên mới trong tab Code với thư mục đó và dán lại đoạn ở Bước 2.
+Giới thiệu: bạn là trợ lý sẽ giúp họ thiết lập máy để dùng trợ lý AI nội bộ của sandbox-vn. Trong lúc làm, vướng bất kỳ điều gì (thông báo lạ, nút không bấm được, không biết làm tiếp) thì **chụp ảnh màn hình và gửi vào ô chat**. Hỏi họ đã rõ chưa.
 
-### 2. Đăng nhập Gmail trong trình duyệt của Claude
+### 2. Cảnh báo bảo mật — chờ xác nhận
 
-Mở https://mail.google.com trong trình duyệt của Claude (khung trình duyệt trong Claude Desktop), nhắc người dùng hiện khung trình duyệt để quan sát, rồi nhờ họ tự đăng nhập Gmail. Hỏi người dùng địa chỉ Gmail đã được anh Luân mời.
+Báo rõ:
 
-### 3. Đăng nhập / tạo tài khoản GitHub bằng Google
+- **Tuyệt đối không gửi mật khẩu vào ô chat** (mật khẩu Gmail, GitHub hay bất kỳ mật khẩu nào). Mật khẩu chỉ gõ trực tiếp vào trang web trong khung trình duyệt.
+- Mọi thứ gửi vào ô chat không được bảo mật như thông tin cá nhân, nên cân nhắc trước khi gửi thông tin cá nhân / thông tin nhạy cảm. Ảnh chụp màn hình cũng vậy — che phần nhạy cảm trước khi gửi.
 
-Không dùng form đăng ký bằng email + mật khẩu. Luôn đi qua nút **Continue with Google**.
+Hỏi họ xác nhận đã hiểu.
 
-1. Mở https://github.com trong trình duyệt của Claude. Nếu đã đăng nhập sẵn → kiểm tra tài khoản đó có đúng Gmail đã được mời (https://github.com/settings/emails). Đúng → **bỏ qua**, sang bước 4. Sai tài khoản → hỏi người dùng rồi đăng xuất, làm tiếp mục 2.
-2. Mở https://github.com/login, chọn **Continue with Google**, chọn đúng Gmail đã đăng nhập ở bước 2 (hỏi xác nhận trước khi cấp quyền cho GitHub).
-3. Rẽ nhánh theo kết quả:
-   - Vào thẳng trang chủ GitHub → Gmail này **đã có tài khoản GitHub**, bỏ qua phần tạo mới, sang bước 4.
-   - GitHub chuyển sang trang hoàn tất đăng ký → tài khoản mới. Nếu GitHub hỏi username: đề xuất một username (theo tên người dùng, không dấu), hỏi người dùng đồng ý rồi điền. Câu đố xác minh / mã nếu có → nhờ người dùng tự làm.
-4. Không thấy nút Continue with Google → báo người dùng, dùng https://github.com/signup với đúng Gmail đó (người dùng tự gõ mật khẩu).
+### 3. Thư mục làm việc — chờ xác nhận
 
-### 4. Chấp nhận lời mời vào tổ chức sandbox-vn
+Kiểm tra thư mục hiện tại của phiên. **Không dùng** ổ / thư mục của hệ điều hành: ổ gốc (`C:\`, `/`), `C:\Windows`, `C:\Program Files`, `/System`, `/Applications`, `/usr`... và cũng tránh thư mục home hoặc Desktop.
 
-Đã là thành viên (mở https://github.com/sandbox-vn/sandbox-ai-assistants xem được) → bỏ qua bước này.
+Chưa phù hợp → hướng dẫn họ tạo thư mục riêng trong Documents, ví dụ `Documents\sandbox-ai` (Windows) hoặc `Documents/sandbox-ai` (macOS), rồi chọn thư mục đó cho Claude (công cụ đổi thư mục của Claude Desktop nếu có; nếu không, mở phiên mới trong tab Code với thư mục đó và dán lại đoạn ở Bước 2 — ở phiên mới bỏ qua bước 1–2 nếu người dùng nói đã xác nhận).
 
-Mở https://github.com/orgs/sandbox-vn/invitation (hoặc link trong thư mời ở Gmail), hỏi xác nhận rồi bấm chấp nhận. Không thấy lời mời / lời mời hết hạn → dừng, nhờ người dùng nhắn anh Luân mời lại Gmail đó.
+### 4. Đăng nhập Gmail trong trình duyệt của Claude — chờ người dùng đăng nhập xong
 
-Nếu GitHub yêu cầu bật xác thực 2 lớp, hướng dẫn người dùng tự làm.
+1. Mở https://mail.google.com trong trình duyệt của Claude (khung trình duyệt bên trong Claude Desktop).
+2. Hướng dẫn người dùng **hiện khung trình duyệt** để họ nhìn thấy Claude đang làm gì.
+3. Nhờ họ tự đăng nhập Gmail **đúng Gmail đã được anh Luân mời** ngay trong khung đó. Chờ họ báo xong.
 
-### 5. Cho máy tải được kho riêng tư
+### 5. Mở thư mời và chấp nhận lời mời
 
-1. Kiểm tra `git --version`. Chưa có → hỏi người dùng rồi cài (Windows: `winget install --id Git.Git -e`; macOS: `xcode-select --install`).
-2. Kiểm tra `gh --version`. Chưa có → hỏi người dùng rồi cài GitHub CLI (Windows: `winget install --id GitHub.cli -e`; macOS: `brew install gh`).
-3. Chạy `gh auth login --hostname github.com --git-protocol https --web`. Đưa mã một lần cho người dùng, mở https://github.com/login/device trong trình duyệt của Claude, nhờ người dùng nhập mã và bấm cấp quyền.
-4. Chạy `gh auth setup-git`.
-5. Kiểm tra: `GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/sandbox-vn/sandbox-ai-assistants.git` phải in ra danh sách nhánh. Báo `Repository not found` → quay lại bước 4.
+1. Trong Gmail, tìm thư mời bằng ô tìm kiếm:
 
-### 6. Làm tiếp theo kho riêng tư
+   ```
+   from:noreply@github.com sandbox-vn
+   ```
 
-Đọc `README.md` của kho riêng tư (`gh api repos/sandbox-vn/sandbox-ai-assistants/readme -H "Accept: application/vnd.github.raw"`) và làm tiếp theo mục "Cài đặt cho nhân viên" trong đó.
+   Không thấy → thử `invited you to join sandbox-vn`, rồi kiểm tra thư mục Spam / Quảng cáo. Vẫn không thấy → dừng, báo người dùng nhắn anh Luân mời (hoặc mời lại) Gmail này.
+2. Mở thư, bấm nút **Join @sandbox-vn** / **View invitation** trong thư.
+3. GitHub yêu cầu đăng nhập → bấm **Continue with Google**, chọn đúng Gmail đang đăng nhập.
+   - Vào được luôn → sang mục 4.
+   - GitHub chuyển sang trang hoàn tất đăng ký (Gmail chưa có tài khoản GitHub) → nếu hỏi username: đề xuất username theo tên người dùng, không dấu, hỏi họ đồng ý rồi điền. Câu đố / mã xác minh → nhờ người dùng tự làm.
+   - GitHub hỏi **mật khẩu GitHub** (Gmail này đã có tài khoản GitHub đặt mật khẩu riêng) → nhờ người dùng tự gõ vào trang, nhắc rõ: **đây là mật khẩu GitHub, không phải mật khẩu Gmail**. Họ quên → hướng dẫn bấm "Forgot password?" và nhận link đặt lại trong Gmail.
+4. Ở trang lời mời, bấm **Join sandbox-vn** (người dùng đã đồng ý ở đoạn họ dán vào). Lời mời báo hết hạn / không hợp lệ → dừng, báo người dùng nhắn anh Luân mời lại.
+5. GitHub yêu cầu bật xác thực 2 lớp → hướng dẫn người dùng tự làm.
+
+### 6. Kiểm tra quyền vào kho riêng tư
+
+Mở https://github.com/sandbox-vn/sandbox-ai-assistants trong trình duyệt của Claude.
+
+- Báo **404 / không tìm thấy** → dừng, báo người dùng: *"Tài khoản GitHub của bạn chưa được cấp quyền vào kho nội bộ. Hãy nhắn anh Luân, gửi kèm Gmail của bạn, để được mời."*
+- Xem được nội dung kho → sang mục 7.
+
+### 7. Làm tiếp theo kho riêng tư
+
+Đọc `README.md` của kho (hiện ngay trên trang kho vừa mở) và làm tiếp theo mục **"Cài đặt cho nhân viên"** trong đó.

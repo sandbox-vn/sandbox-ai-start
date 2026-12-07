@@ -53,9 +53,17 @@ Hỏi họ xác nhận đã hiểu.
 
 ### 3. Thư mục làm việc — chờ xác nhận
 
-Kiểm tra thư mục hiện tại của phiên. **Không dùng** ổ / thư mục của hệ điều hành: ổ gốc (`C:\`, `/`), `C:\Windows`, `C:\Program Files`, `/System`, `/Applications`, `/usr`... và cũng tránh thư mục home hoặc Desktop.
+Thư mục làm việc phải **không nằm trên ổ cài hệ điều hành** — cài lại máy sẽ mất hết dữ liệu trên ổ đó (kể cả Documents, Desktop vì chúng cũng nằm trên ổ hệ điều hành).
 
-Chưa phù hợp → hướng dẫn họ tạo thư mục riêng trong Documents, ví dụ `Documents\sandbox-ai` (Windows) hoặc `Documents/sandbox-ai` (macOS), rồi chọn thư mục đó cho Claude (công cụ đổi thư mục của Claude Desktop nếu có; nếu không, mở phiên mới trong tab Code với thư mục đó và dán lại đoạn ở Bước 2 — ở phiên mới bỏ qua bước 1–2 nếu người dùng nói đã xác nhận).
+**Windows:**
+
+1. Liệt kê các ổ: `powershell -NoProfile -Command "Get-PSDrive -PSProvider FileSystem | Select Name,Root,Free"` và ổ hệ điều hành: `echo %SystemDrive%` (thường là `C:`).
+2. Có ổ khác (ví dụ `D:`, `E:`, không phải USB / ổ mạng) → dùng `D:\sandbox-ai`.
+3. Chỉ có một ổ → báo người dùng: máy chỉ có ổ hệ điều hành, tạm dùng `C:\sandbox-ai`; khi cài lại máy cần sao lưu thư mục này trước. Hỏi họ đồng ý.
+
+**macOS:** thường chỉ có một ổ, và cài lại macOS thông thường không xoá dữ liệu người dùng → dùng `~/sandbox-ai`. Nhắc người dùng thư mục này nên nằm trong bản sao lưu Time Machine.
+
+Thư mục hiện tại của phiên đã đúng như trên → giữ nguyên. Chưa đúng → tạo thư mục (hỏi người dùng trước), rồi chọn thư mục đó cho Claude: dùng công cụ đổi thư mục của Claude Desktop nếu có; nếu không, hướng dẫn người dùng mở phiên mới trong tab Code với thư mục đó và dán lại đoạn ở Bước 2 — ở phiên mới bỏ qua bước 1–2 nếu người dùng nói đã xác nhận.
 
 ### 4. Đăng nhập Gmail trong trình duyệt của Claude — chờ người dùng đăng nhập xong
 

@@ -63,15 +63,20 @@ Thư mục làm việc phải **không nằm trên ổ cài hệ điều hành**
 
 **macOS:** thường chỉ có một ổ, và cài lại macOS thông thường không xoá dữ liệu người dùng → dùng `~/sandbox-ai`. Nhắc người dùng thư mục này nên nằm trong bản sao lưu Time Machine.
 
-Thư mục hiện tại của phiên đã đúng như trên → giữ nguyên. Chưa đúng → tạo thư mục (hỏi người dùng trước), rồi chọn thư mục đó cho Claude: dùng công cụ đổi thư mục của Claude Desktop nếu có; nếu không, hướng dẫn người dùng mở phiên mới trong tab Code với thư mục đó và dán lại đoạn ở Bước 2 — ở phiên mới bỏ qua bước 1–2 nếu người dùng nói đã xác nhận.
+Thư mục hiện tại của phiên đã đúng như trên → giữ nguyên. Chưa đúng → tạo thư mục (hỏi người dùng trước), rồi chọn thư mục đó cho Claude: dùng công cụ đổi thư mục của Claude Desktop nếu có; nếu không, **làm bước 4.1 trước**, rồi mới nhờ người dùng mở phiên mới trong tab Code với thư mục đó và dán lại đoạn ở Bước 2 (xem 4.2) — ở phiên mới bỏ qua các bước người dùng nói đã xong.
 
 ### 4. Thiết lập Claude: Opus 5.5, effort high, auto-compact 500K
+
+**Claude tự làm toàn bộ bước này, không hỏi người dùng từng thiết lập** (người dùng đã đồng ý ở đoạn dán vào). Chỉ nhờ người dùng ở những chỗ ghi rõ "nhờ người dùng" bên dưới.
+
+#### 4.1. Claude tự ghi cấu hình
 
 Ghi vào file cấu hình người dùng `~/.claude/settings.json` (Windows: `%USERPROFILE%\.claude\settings.json`):
 
 ```json
 {
   "model": "claude-opus-5-5",
+  "autoCompactWindow": 500000,
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high",
@@ -81,12 +86,19 @@ Ghi vào file cấu hình người dùng `~/.claude/settings.json` (Windows: `%U
 }
 ```
 
-1. File đã có → đọc trước, **gộp** các key trên vào, giữ nguyên các key khác; sao lưu file cũ thành `settings.json.bak` trước khi ghi. Chưa có → tạo mới.
-2. Kiểm tra JSON hợp lệ sau khi ghi.
-3. Báo người dùng thiết lập áp dụng từ phiên mới. Nếu bước 3 đã phải mở phiên mới thì làm bước này ngay trong phiên đó.
-4. Phiên bản Claude cũ không có Opus 5.5 → nhờ người dùng cập nhật Claude Desktop (menu cập nhật của ứng dụng) rồi mở lại.
+1. Chưa có thư mục / file → tự tạo.
+2. File đã có → tự sao lưu thành `settings.json.bak`, đọc file, **gộp** các key trên vào (ghi đè đúng các key này, giữ nguyên mọi key khác), ghi lại.
+3. Tự kiểm tra: đọc lại file, JSON hợp lệ, đủ 3 giá trị `claude-opus-5-5` / `high` / `500000`. Sai → tự sửa.
+4. Báo người dùng một câu: đã thiết lập Opus 5.5, effort High, auto-compact 500K.
 
-Không ghi được file → hướng dẫn người dùng tự làm trong ô chat tab Code: chọn model **Opus 5.5** và **Effort: High** ở bộ chọn model dưới ô nhập (Ctrl+Shift+I trên Windows, Cmd+Shift+I trên macOS), rồi gõ `/autocompact 500k`.
+#### 4.2. Áp dụng — chỉ phần này nhờ người dùng
+
+- Thiết lập có hiệu lực từ phiên mới. Nếu ở bước 3 người dùng đã phải mở phiên mới thì gộp luôn: làm 4.1 trước khi nhờ họ mở phiên mới, để chỉ mở phiên mới **một lần**. Nếu không, nhờ người dùng mở phiên mới trong tab Code với cùng thư mục, dán lại đoạn ở Bước 2 và nói đã làm xong bước 1–4.
+- Ở phiên mới, Claude tự kiểm tra model đang chạy. Chưa phải Opus 5.5 (Claude Desktop bản cũ chưa có model này) → nhờ người dùng cập nhật Claude Desktop rồi mở lại.
+
+#### 4.3. Dự phòng — chỉ khi Claude không ghi được file
+
+Nhờ người dùng tự làm trong tab Code: chọn model **Opus 5.5** và **Effort: High** ở bộ chọn model dưới ô nhập (Ctrl+Shift+I trên Windows, Cmd+Shift+I trên macOS), rồi gõ `/autocompact 500k`.
 
 ### 5. Đăng nhập Gmail trong trình duyệt của Claude — chờ người dùng đăng nhập xong
 

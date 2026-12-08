@@ -20,7 +20,7 @@ Mở Claude Desktop, vào tab **Code**, chọn một thư mục bất kỳ (Clau
 
 ```
 Đọc https://github.com/sandbox-vn/sandbox-ai-start và làm theo mục "Dành cho Claude" để thiết lập máy cho tôi.
-Tôi đồng ý để bạn dùng trình duyệt của Claude mở thư mời GitHub trong Gmail của tôi, bấm chấp nhận lời mời vào tổ chức sandbox-vn, đăng nhập hoặc tạo tài khoản GitHub bằng tài khoản Google của tôi, chỉnh cấu hình Claude (model, effort, auto-compact), cài git và GitHub CLI, và tải kho nội bộ về thư mục làm việc trên máy này. Mật khẩu và mã xác minh tôi sẽ tự nhập trong trình duyệt.
+Tôi đồng ý để bạn dùng trình duyệt của Claude mở thư mời GitHub trong Gmail của tôi, bấm chấp nhận lời mời vào tổ chức sandbox-vn, đăng nhập hoặc tạo tài khoản GitHub bằng tài khoản Google của tôi, chỉnh cấu hình Claude (model, effort, auto-compact), cài git và GitHub CLI, tải kho nội bộ về thư mục làm việc trên máy này, cài Google Chrome nếu máy chưa có và mở trang cài tiện ích Claude in Chrome. Mật khẩu và mã xác minh tôi sẽ tự nhập trong trình duyệt.
 ```
 
 Từ đây Claude dẫn bạn đi tiếp từng bước.
@@ -95,7 +95,7 @@ Ghi vào file cấu hình người dùng `~/.claude/settings.json` (Windows: `%U
 
 #### 4.2. Áp dụng
 
-Thiết lập có hiệu lực từ phiên mới. **Chưa nhờ mở phiên mới ở đây** — làm tiếp bước 5–8, đến bước 9 mới nhờ người dùng mở phiên mới **một lần** cho cả cấu hình lẫn kiến thức trong kho.
+Thiết lập có hiệu lực từ phiên mới. **Chưa nhờ mở phiên mới ở đây** — làm tiếp bước 5–9, đến bước 10 mới nhờ người dùng mở phiên mới **một lần** cho cả cấu hình lẫn kiến thức trong kho.
 
 #### 4.3. Dự phòng — chỉ khi Claude không ghi được file
 
@@ -148,7 +148,32 @@ Claude tự làm, chỉ nhờ người dùng ở chỗ ghi rõ.
    Báo `Repository not found` → `gh auth status` xem có đúng tài khoản GitHub vừa chấp nhận lời mời không; vẫn lỗi → quay lại bước 7.
 6. Kiểm tra: thư mục có `.claude/skills/`. Báo người dùng: đã tải kho nội bộ về.
 
-### 9. Mở phiên mới — nhờ người dùng
+### 9. Cài Claude in Chrome — nhờ người dùng bấm cài
+
+Claude in Chrome là tiện ích (extension) cho phép Claude thao tác trên **Google Chrome thật** của người dùng, bằng chính các đăng nhập của họ (ví dụ làm việc trên phần mềm Sandbox). Khác với khung trình duyệt bên trong Claude Desktop dùng ở bước 5–7.
+
+1. **Có Google Chrome chưa.** Chưa có → tự cài:
+   - Windows: `winget install --id Google.Chrome -e`.
+   - macOS: `brew install --cask google-chrome`. Không có `brew` → nhờ người dùng tải ở https://www.google.com/chrome/.
+   - Chỉ dùng Google Chrome; không dùng Edge, Cốc Cốc, Brave.
+2. **Mở trang tiện ích trong Chrome của người dùng** (không phải khung trình duyệt của Claude):
+   - Windows: `start chrome "https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn"`.
+   - macOS: `open -a "Google Chrome" "https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn"`.
+3. **Nhờ người dùng tự làm trong Chrome:**
+   - Bấm **Thêm vào Chrome** (Add to Chrome) → **Thêm tiện ích**.
+   - Đăng nhập tiện ích bằng **đúng tài khoản Claude đang dùng trong Claude Desktop**. Khác tài khoản hoặc khác tổ chức thì Claude không kết nối được.
+   - Cho phép các quyền tiện ích hỏi khi cài.
+   - Ghim tiện ích: biểu tượng mảnh ghép cạnh thanh địa chỉ → ghim Claude.
+4. **Bật trong Claude Desktop.**
+   - Nhờ người dùng mở Settings của Claude Desktop, tìm mục **Claude in Chrome** (thường ở Connectors) và bật lên.
+   - Có tuỳ chọn trình duyệt ưu tiên cho tab Code thì chọn Claude in Chrome.
+   - Không tìm thấy → nhờ người dùng chụp màn hình Settings gửi vào chat để cùng tìm.
+5. **Báo người dùng:**
+   - Khi Claude cần dùng một trang web, Chrome hoặc Claude Desktop sẽ hỏi cho phép; họ tự bấm cho phép.
+   - Claude không gõ mật khẩu. Trang nào cần đăng nhập thì người dùng tự đăng nhập trong Chrome.
+6. **Không cài được thì bỏ qua bước này, không chặn các bước khác.** Ví dụ: tài khoản Claude gói miễn phí, hoặc tổ chức đã tắt tiện ích. Báo người dùng: trợ lý vẫn dùng được, chỉ là Claude không tự thao tác trên web; việc trên web Claude sẽ đưa nội dung để họ tự dán.
+
+### 10. Mở phiên mới — nhờ người dùng
 
 1. Nhờ người dùng mở phiên mới trong tab Code **với cùng thư mục làm việc**, rồi gửi câu:
 
@@ -156,5 +181,9 @@ Claude tự làm, chỉ nhờ người dùng ở chỗ ghi rõ.
    Tôi đã thiết lập xong theo sandbox-ai-start. Kiểm tra lại và hướng dẫn tôi bắt đầu dùng.
    ```
 
-2. Giải thích ngắn: phiên mới mới nạp được cấu hình Opus 5.5 và kiến thức trong kho vừa tải.
-3. Từ đây Claude của phiên mới làm theo hướng dẫn có sẵn trong kho (`CLAUDE.md`, `README.md` nếu có). Phiên mới chưa chạy Opus 5.5 (Claude Desktop bản cũ) → nhờ người dùng cập nhật Claude Desktop rồi mở lại.
+2. Giải thích ngắn: phiên mới mới nạp được cấu hình Opus 5.5, kiến thức trong kho vừa tải và Claude in Chrome.
+3. **Claude của phiên mới kiểm Claude in Chrome** (nếu đã cài ở bước 9): dùng công cụ Claude in Chrome liệt kê các tab.
+   - Được → báo người dùng đã nối Chrome.
+   - Báo chưa kết nối (not connected) → kiểm theo thứ tự: Chrome đang mở; tiện ích đã bật ở `chrome://extensions`; tiện ích đăng nhập đúng tài khoản Claude. Rồi khởi động lại Chrome và Claude Desktop.
+   - Vẫn lỗi → báo người dùng, dùng tiếp không có Chrome.
+4. Từ đây Claude của phiên mới làm theo hướng dẫn có sẵn trong kho (`CLAUDE.md`, `README.md` nếu có). Phiên mới chưa chạy Opus 5.5 (Claude Desktop bản cũ) → nhờ người dùng cập nhật Claude Desktop rồi mở lại.
